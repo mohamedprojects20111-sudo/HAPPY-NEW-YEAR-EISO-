@@ -1,0 +1,1001 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#09091b">
+  <title>سنة حلوة يا ايسو ✨</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Tajawal:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+      --ink: #fff9f2;
+      --muted: #d4c6e5;
+      --gold: #f6d89a;
+      --gold-deep: #d9aa60;
+      --night: #09091b;
+      --glass: rgba(20, 15, 40, .66);
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body { min-height: 100%; }
+
+    body {
+      margin: 0;
+      min-height: 100svh;
+      overflow-x: hidden;
+      color: var(--ink);
+      background:
+        radial-gradient(ellipse at 50% 108%, rgba(92, 48, 119, .48), transparent 58%),
+        radial-gradient(ellipse at 4% 32%, rgba(43, 37, 105, .5), transparent 48%),
+        radial-gradient(ellipse at 92% 13%, rgba(78, 37, 96, .37), transparent 45%),
+        linear-gradient(160deg, #080918 0%, #11102b 52%, #100c20 100%);
+      font-family: "Tajawal", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body::before, body::after {
+      content: "";
+      position: fixed;
+      z-index: 0;
+      inset: -25%;
+      pointer-events: none;
+    }
+
+    body::before {
+      background:
+        radial-gradient(ellipse at 22% 45%, rgba(125, 83, 181, .12), transparent 35%),
+        radial-gradient(ellipse at 75% 52%, rgba(79, 113, 173, .10), transparent 34%);
+      filter: blur(28px);
+      animation: aurora 17s ease-in-out infinite alternate;
+    }
+
+    body::after {
+      opacity: .38;
+      background-image:
+        radial-gradient(1px 1px at 12% 20%, #fff 60%, transparent),
+        radial-gradient(1px 1px at 73% 16%, #f5dcae 60%, transparent),
+        radial-gradient(1.4px 1.4px at 42% 37%, #fff 60%, transparent),
+        radial-gradient(1px 1px at 88% 62%, #fff 60%, transparent),
+        radial-gradient(1px 1px at 24% 78%, #f4d8a0 60%, transparent),
+        radial-gradient(1px 1px at 61% 88%, #fff 60%, transparent);
+      background-size: 340px 300px;
+      animation: stars 8s ease-in-out infinite alternate;
+    }
+
+    #sky, #fireworks {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    #sky { z-index: 1; opacity: .62; }
+    #fireworks { z-index: 5; transition: opacity 1s ease; }
+
+    .ambient-glow {
+      position: fixed;
+      z-index: 0;
+      top: 9%;
+      left: -25%;
+      width: 150%;
+      height: 38%;
+      border-radius: 50%;
+      background: linear-gradient(90deg, transparent, rgba(115, 77, 155, .08), rgba(168, 113, 158, .12), transparent);
+      filter: blur(34px);
+      transform: rotate(-8deg);
+      animation: glow-drift 20s ease-in-out infinite alternate;
+      pointer-events: none;
+    }
+
+    main {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      min-height: 100svh;
+      place-items: center;
+      padding: 26px 18px max(26px, env(safe-area-inset-bottom));
+    }
+
+    .screen {
+      display: none;
+      width: min(100%, 560px);
+      text-align: center;
+      opacity: 0;
+      transform: translateY(15px) scale(.99);
+    }
+
+    .screen.active {
+      display: block;
+      animation: screen-in .8s cubic-bezier(.2,.75,.25,1) forwards;
+    }
+
+    .screen.leaving { animation: screen-out .45s ease forwards; }
+
+    .eyebrow {
+      margin: 0 0 12px;
+      color: #ddc9ed;
+      font-size: .9rem;
+      font-weight: 500;
+      letter-spacing: .11em;
+    }
+
+    h1, h2, .display {
+      font-family: "Aref Ruqaa", serif;
+      font-weight: 400;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(2.5rem, 12vw, 4.1rem);
+      line-height: 1.2;
+      color: var(--gold);
+      text-shadow: 0 0 28px rgba(246, 216, 154, .2);
+    }
+
+    .lead {
+      margin: 10px auto 28px;
+      color: var(--muted);
+      font-size: 1.05rem;
+      line-height: 1.8;
+    }
+
+    .year-tap {
+      display: inline-block;
+      margin: 4px 0 17px;
+      padding: 0 18px;
+      border: 0;
+      background: none;
+      color: rgba(255, 248, 237, .94);
+      font-family: "Aref Ruqaa", serif;
+      font-size: clamp(3.7rem, 19vw, 6rem);
+      line-height: 1;
+      text-shadow: 0 0 35px rgba(241, 197, 124, .27);
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .countdown, .elapsed {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 9px;
+      direction: rtl;
+    }
+
+    .time-unit {
+      padding: 14px 5px 11px;
+      border: 1px solid rgba(244, 218, 177, .2);
+      border-radius: 17px;
+      background: linear-gradient(145deg, rgba(255,255,255,.09), rgba(255,255,255,.025));
+      box-shadow: 0 10px 35px rgba(0,0,0,.16), inset 0 1px rgba(255,255,255,.06);
+      backdrop-filter: blur(9px);
+    }
+
+    .time-value {
+      display: block;
+      color: #fff7ea;
+      font-size: clamp(1.65rem, 8vw, 2.5rem);
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.15;
+    }
+
+    .time-label {
+      display: block;
+      margin-top: 5px;
+      color: #cbb9dd;
+      font-size: .82rem;
+    }
+
+    .hint {
+      min-height: 1.5em;
+      margin: 17px 0 0;
+      color: rgba(220, 205, 232, .67);
+      font-size: .86rem;
+    }
+
+    .password-card {
+      width: min(100%, 410px);
+      margin: 0 auto;
+      padding: 32px 24px;
+      border: 1px solid rgba(244, 218, 177, .2);
+      border-radius: 26px;
+      background: var(--glass);
+      box-shadow: 0 24px 80px rgba(0,0,0,.27), inset 0 1px rgba(255,255,255,.06);
+      backdrop-filter: blur(15px);
+    }
+
+    .password-card h1 { font-size: clamp(2.6rem, 11vw, 3.7rem); }
+    .password-card .lead { margin-bottom: 19px; }
+
+    input {
+      width: 100%;
+      min-height: 54px;
+      padding: 12px 18px;
+      border: 1px solid rgba(245, 222, 185, .28);
+      border-radius: 15px;
+      outline: none;
+      background: rgba(8, 8, 23, .56);
+      color: var(--ink);
+      font: 600 1.1rem "Tajawal", sans-serif;
+      text-align: center;
+      letter-spacing: .08em;
+      transition: border-color .2s, box-shadow .2s;
+    }
+
+    input:focus {
+      border-color: rgba(246, 216, 154, .72);
+      box-shadow: 0 0 0 3px rgba(246, 216, 154, .1);
+    }
+
+    .primary-button {
+      min-height: 50px;
+      margin-top: 14px;
+      padding: 11px 25px;
+      border: 1px solid rgba(255, 237, 196, .52);
+      border-radius: 999px;
+      background: linear-gradient(135deg, #f3dcac, #d4a66a);
+      color: #302039;
+      font: 700 1rem "Tajawal", sans-serif;
+      box-shadow: 0 8px 28px rgba(205, 157, 91, .2);
+      cursor: pointer;
+      transition: transform .2s, filter .2s;
+    }
+
+    .primary-button:active { transform: scale(.97); }
+    .error { min-height: 1.5em; margin: 12px 0 0; color: #ffe6ef; }
+    .shake { animation: shake .38s ease-in-out; }
+
+    .door-screen { width: min(100%, 580px); }
+    .door-screen h1 { margin-bottom: 24px; font-size: clamp(2.3rem, 10vw, 3.8rem); }
+    .door-scene {
+      position: relative;
+      width: min(76vw, 290px);
+      height: min(104vw, 390px);
+      max-height: 47svh;
+      min-height: 270px;
+      margin: 0 auto;
+      perspective: 1100px;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .door-light {
+      position: absolute;
+      inset: 12% 13%;
+      border-radius: 50%;
+      background: #ffe2a1;
+      filter: blur(45px);
+      opacity: .12;
+      transition: opacity 1.2s, transform 1.2s;
+    }
+
+    .door {
+      position: absolute;
+      z-index: 1;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      border: 2px solid rgba(255, 223, 159, .65);
+      border-radius: 13px 13px 4px 4px;
+      background:
+        linear-gradient(90deg, transparent 48%, rgba(255, 226, 170, .2) 49%, transparent 51%),
+        repeating-linear-gradient(90deg, transparent 0 34px, rgba(45, 20, 38, .14) 35px 38px),
+        linear-gradient(145deg, #a55d61, #59304c 47%, #32233e);
+      box-shadow: inset 8px 0 22px rgba(255,255,255,.09), inset -9px 0 22px rgba(0,0,0,.26), 0 24px 50px rgba(0,0,0,.35);
+      transform-origin: right center;
+      transition: transform 1.5s cubic-bezier(.68,-.1,.2,1), filter 1.3s;
+      backface-visibility: hidden;
+    }
+
+    .door::before {
+      content: "";
+      position: absolute;
+      inset: 15px;
+      border: 1px solid rgba(255, 220, 159, .58);
+      border-radius: 9px 9px 2px 2px;
+      box-shadow: inset 0 0 0 7px rgba(34, 20, 41, .18);
+    }
+
+    .door::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      right: 20px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #fff1c8, #b77b37 70%);
+      box-shadow: 0 0 12px rgba(255, 221, 143, .45);
+    }
+
+    .door-label {
+      z-index: 1;
+      padding: 0 23px;
+      color: #ffedc9;
+      font: 400 clamp(1.55rem, 7vw, 2rem)/1.55 "Aref Ruqaa", serif;
+      text-shadow: 0 2px 10px rgba(28, 13, 30, .7);
+    }
+
+    .door-scene.open .door { transform: rotateY(-112deg); filter: brightness(1.2); }
+    .door-scene.open .door-light { opacity: .92; transform: scale(1.35); }
+    .door-caption { margin: 18px 0 0; color: #d7c8df; }
+    .audio-toggle {
+      position: fixed;
+      z-index: 8;
+      top: max(15px, env(safe-area-inset-top));
+      left: max(15px, env(safe-area-inset-left));
+      display: none;
+      width: 43px;
+      height: 43px;
+      place-items: center;
+      border: 1px solid rgba(246,216,154,.3);
+      border-radius: 50%;
+      background: rgba(21, 15, 40, .66);
+      color: var(--gold);
+      font-size: 1.05rem;
+      backdrop-filter: blur(9px);
+      cursor: pointer;
+    }
+    .audio-toggle.visible { display: grid; }
+
+    .message-screen { width: min(100%, 680px); }
+    .message-card {
+      padding: clamp(21px, 6vw, 38px) clamp(18px, 6vw, 42px);
+      border: 1px solid rgba(244, 218, 177, .19);
+      border-radius: 25px;
+      background: linear-gradient(145deg, rgba(25, 19, 46, .8), rgba(19, 16, 38, .64));
+      box-shadow: 0 24px 80px rgba(0,0,0,.22), inset 0 1px rgba(255,255,255,.07);
+      backdrop-filter: blur(12px);
+    }
+
+    .message-card h1 { margin-bottom: 15px; font-size: clamp(2.3rem, 10vw, 3.6rem); }
+    .message-text {
+      min-height: 12em;
+      margin: 0;
+      color: #fff9f2;
+      font: 500 clamp(1.04rem, 4.4vw, 1.25rem)/1.95 "Tajawal", sans-serif;
+      text-align: right;
+      white-space: pre-line;
+    }
+
+    .message-text::after {
+      content: "";
+      display: inline-block;
+      width: 2px;
+      height: 1.05em;
+      margin-right: 3px;
+      vertical-align: -.14em;
+      background: var(--gold);
+      animation: caret .8s steps(2, start) infinite;
+    }
+
+    .message-text.done::after { display: none; }
+    .final-screen h1 { font-size: clamp(2.4rem, 11vw, 4rem); }
+    .final-screen .lead { margin: 7px auto 26px; }
+    .final-screen .time-unit { padding-block: 18px 14px; }
+    .final-screen .time-value { font-size: clamp(1.5rem, 7vw, 2.25rem); }
+    .heart { display: inline-block; color: #f2b6ca; animation: heart-beat 1.6s ease-in-out infinite; }
+
+    .preview-modal {
+      position: fixed;
+      z-index: 10;
+      inset: 0;
+      display: none;
+      place-items: center;
+      padding: 20px;
+      background: rgba(5, 5, 17, .72);
+      backdrop-filter: blur(10px);
+    }
+    .preview-modal.open { display: grid; animation: fade-in .2s ease; }
+    .preview-box {
+      width: min(100%, 360px);
+      padding: 25px 21px;
+      border: 1px solid rgba(246,216,154,.31);
+      border-radius: 21px;
+      background: #19142d;
+      box-shadow: 0 25px 80px rgba(0,0,0,.45);
+    }
+    .preview-box h2 { margin: 0 0 7px; color: var(--gold); font-size: 1.8rem; }
+    .preview-box p { margin: 0 0 16px; color: var(--muted); }
+    .preview-actions { display: flex; gap: 9px; justify-content: center; }
+    .preview-actions button { flex: 1; }
+    .secondary-button {
+      min-height: 48px;
+      margin-top: 14px;
+      padding: 10px 18px;
+      border: 1px solid rgba(237, 219, 247, .23);
+      border-radius: 999px;
+      background: rgba(255,255,255,.05);
+      color: #eadcf2;
+      font: 600 1rem "Tajawal", sans-serif;
+      cursor: pointer;
+    }
+    .preview-error { min-height: 1.2em; margin: 10px 0 0; color: #ffe6ef; }
+
+    @keyframes screen-in { to { opacity: 1; transform: translateY(0) scale(1); } }
+    @keyframes screen-out { to { opacity: 0; transform: translateY(-10px) scale(.99); } }
+    @keyframes aurora { to { transform: translate3d(5%, -3%, 0) rotate(8deg) scale(1.08); } }
+    @keyframes stars { to { opacity: .7; transform: translateY(-8px); } }
+    @keyframes glow-drift { to { transform: translate3d(7%, 15px, 0) rotate(4deg); } }
+    @keyframes shake {
+      20%, 60% { transform: translateX(7px); }
+      40%, 80% { transform: translateX(-7px); }
+    }
+    @keyframes caret { to { visibility: hidden; } }
+    @keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes heart-beat { 50% { transform: scale(1.2); } }
+
+    @media (max-width: 380px) {
+      main { padding-inline: 14px; }
+      .countdown, .elapsed { gap: 6px; }
+      .time-unit { padding-inline: 2px; }
+      .time-label { font-size: .76rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient-glow" aria-hidden="true"></div>
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <canvas id="fireworks" aria-hidden="true"></canvas>
+  <button class="audio-toggle" id="audioToggle" type="button" aria-label="كتم الصوت" title="كتم الصوت">♫</button>
+
+  <main>
+    <section class="screen active" id="countdownScreen" aria-labelledby="countdownTitle">
+      <p class="eyebrow">لحظة حلوة قربت ✨</p>
+      <h1 id="countdownTitle">مستعدين؟</h1>
+      <p class="lead">فاضل شوية وتبدأ حكاية سنة جديدة</p>
+      <button class="year-tap" id="yearTap" type="button" aria-label="2027">2027</button>
+      <div class="countdown" id="countdown" aria-label="الوقت المتبقي حتى بداية 2027">
+        <div class="time-unit"><span class="time-value" data-count="days">000</span><span class="time-label">يوم</span></div>
+        <div class="time-unit"><span class="time-value" data-count="hours">00</span><span class="time-label">ساعة</span></div>
+        <div class="time-unit"><span class="time-value" data-count="minutes">00</span><span class="time-label">دقيقة</span></div>
+        <div class="time-unit"><span class="time-value" data-count="seconds">00</span><span class="time-label">ثانية</span></div>
+      </div>
+      <p class="hint">كل ثانية بتقرّبنا من سنة أجمل 🤍</p>
+    </section>
+
+    <section class="screen" id="passwordScreen" aria-labelledby="passwordTitle">
+      <div class="password-card">
+        <p class="eyebrow">لحظة صغيرة قبل المفاجأة</p>
+        <h1 id="passwordTitle">الباب مستنيكي</h1>
+        <p class="lead">قولي كلمة السر يا سو 🤍</p>
+        <form id="passwordForm">
+          <input id="passwordInput" type="password" autocomplete="off" aria-label="كلمة السر" placeholder="كلمة السر">
+          <button class="primary-button" type="submit">كمّلي المفاجأة</button>
+          <p class="error" id="passwordError" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+
+    <section class="screen door-screen" id="doorScreen" aria-labelledby="doorTitle">
+      <p class="eyebrow">لحظة الدخول للسنة الجديدة</p>
+      <h1 id="doorTitle">فيه حاجة حلوة مستنياكي</h1>
+      <div class="door-scene" id="doorScene" role="button" tabindex="0" aria-label="افتحي باب 2027">
+        <div class="door-light"></div>
+        <div class="door"><span class="door-label">ادخلي 2027 يا سو</span></div>
+      </div>
+      <p class="door-caption" id="doorCaption">دوسي على الباب وافتحي سنة جديدة ✨</p>
+    </section>
+
+    <section class="screen message-screen" id="messageScreen" aria-labelledby="messageTitle">
+      <div class="message-card">
+        <p class="eyebrow">من قلبي ليكي</p>
+        <h1 id="messageTitle">كل سنة وانتي أجمل حاجة 🤍</h1>
+        <p class="message-text" id="messageText" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <section class="screen final-screen" id="finalScreen" aria-labelledby="finalTitle">
+      <p class="eyebrow">من يوم ما بقينا صحاب</p>
+      <h1 id="finalTitle">بقالنا صحاب <span class="heart">♡</span></h1>
+      <p class="lead">وكل يوم من الأيام دي غالي عندي</p>
+      <div class="elapsed" id="elapsed" aria-label="الوقت منذ بداية صداقتنا">
+        <div class="time-unit"><span class="time-value" data-elapsed="days">0</span><span class="time-label">يوم</span></div>
+        <div class="time-unit"><span class="time-value" data-elapsed="hours">00</span><span class="time-label">ساعة</span></div>
+        <div class="time-unit"><span class="time-value" data-elapsed="minutes">00</span><span class="time-label">دقيقة</span></div>
+        <div class="time-unit"><span class="time-value" data-elapsed="seconds">00</span><span class="time-label">ثانية</span></div>
+      </div>
+      <p class="hint">ويا رب نفضل صحاب سنين كتير ✨</p>
+    </section>
+  </main>
+
+  <div class="preview-modal" id="previewModal" role="dialog" aria-modal="true" aria-labelledby="previewTitle">
+    <div class="preview-box">
+      <h2 id="previewTitle">معاينة خاصة</h2>
+      <p>اكتبي كود المعاينة عشان تتخطي العداد</p>
+      <form id="previewForm">
+        <input id="previewInput" type="password" autocomplete="off" aria-label="كود المعاينة" placeholder="الكود">
+        <div class="preview-actions">
+          <button class="primary-button" type="submit">دخول</button>
+          <button class="secondary-button" id="previewCancel" type="button">إلغاء</button>
+        </div>
+        <p class="preview-error" id="previewError" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
+
+  <audio id="song" src="song.mp3" preload="none" loop></audio>
+
+  <script>
+    // إعدادات التجربة في مكان واحد لتسهيل تعديلها.
+    const PASSWORD = "Eiso";
+    const PREVIEW_CODE = "ana2027";
+    const NEW_YEAR_AT = "2027-01-01T00:00:00+02:00";
+    const FRIENDSHIP_START = "2026-07-27T00:00:00+02:00";
+    const MESSAGE = `كل سنة وانتي طيبة يا ايسو 🤍
+
+حابب أكون أول واحد يقولهالك
+
+وأقولك إنك أحلى وأغلى حاجة حصلتلي في 2026، ومبسوط ومحظوظ إني داخل 2027 وانتي موجودة
+
+يا بخت أي حد انتي في حياته
+
+يارب 2027 تكون سنة حلوة عليكي، تفضلي فيها فرحانة ومفيش حاجة تزعلك، وتحققي كل اللي بتتمنيه، من المجموع اللي نفسك فيه لحد الكلية اللي نفسك فيها
+
+وربنا يبعد عنك كل شر يا أغلى شخص`;
+
+    const newYearTime = new Date(NEW_YEAR_AT).getTime();
+    const friendshipTime = new Date(FRIENDSHIP_START).getTime();
+    const screens = [...document.querySelectorAll(".screen")];
+    const song = document.getElementById("song");
+    const audioToggle = document.getElementById("audioToggle");
+    const fireworksCanvas = document.getElementById("fireworks");
+    const fireworksContext = fireworksCanvas.getContext("2d");
+    const skyCanvas = document.getElementById("sky");
+    const skyContext = skyCanvas.getContext("2d");
+    let currentScreen = "countdownScreen";
+    let previewClicks = [];
+    let audioContext;
+    let masterGain;
+    let muted = false;
+    let doorOpened = false;
+    let fireworksStarted = false;
+    let animationFrame;
+    let particles = [];
+    let targets = [];
+    let bursts = [];
+    let stars = [];
+    let goldDust = [];
+    let deviceScale = 1;
+
+    function showScreen(id) {
+      if (currentScreen === id) return;
+      const previous = document.getElementById(currentScreen);
+      const next = document.getElementById(id);
+      previous.classList.add("leaving");
+      window.setTimeout(() => {
+        previous.classList.remove("active", "leaving");
+        next.classList.add("active");
+        currentScreen = id;
+      }, 320);
+    }
+
+    function updateCountdown() {
+      const remaining = Math.max(0, newYearTime - Date.now());
+      const values = {
+        days: Math.floor(remaining / 86400000),
+        hours: Math.floor((remaining % 86400000) / 3600000),
+        minutes: Math.floor((remaining % 3600000) / 60000),
+        seconds: Math.floor((remaining % 60000) / 1000)
+      };
+      for (const [unit, value] of Object.entries(values)) {
+        const element = document.querySelector(`[data-count="${unit}"]`);
+        if (element) element.textContent = String(value).padStart(unit === "days" ? 3 : 2, "0");
+      }
+      if (remaining === 0 && currentScreen === "countdownScreen") showScreen("passwordScreen");
+    }
+
+    function updateElapsed() {
+      const elapsed = Math.max(0, Date.now() - friendshipTime);
+      const values = {
+        days: Math.floor(elapsed / 86400000),
+        hours: Math.floor((elapsed % 86400000) / 3600000),
+        minutes: Math.floor((elapsed % 3600000) / 60000),
+        seconds: Math.floor((elapsed % 60000) / 1000)
+      };
+      for (const [unit, value] of Object.entries(values)) {
+        const element = document.querySelector(`[data-elapsed="${unit}"]`);
+        if (element) element.textContent = String(value).padStart(unit === "days" ? 1 : 2, "0");
+      }
+    }
+
+    document.getElementById("yearTap").addEventListener("click", () => {
+      const now = Date.now();
+      previewClicks = previewClicks.filter(time => now - time < 1250);
+      previewClicks.push(now);
+      if (previewClicks.length >= 5 && currentScreen === "countdownScreen") {
+        previewClicks = [];
+        document.getElementById("previewModal").classList.add("open");
+        document.getElementById("previewInput").focus();
+      }
+    });
+
+    document.getElementById("previewCancel").addEventListener("click", closePreview);
+    document.getElementById("previewForm").addEventListener("submit", event => {
+      event.preventDefault();
+      const input = document.getElementById("previewInput");
+      if (input.value === PREVIEW_CODE) {
+        closePreview();
+        showScreen("passwordScreen");
+      } else {
+        document.getElementById("previewError").textContent = "الكود مش مظبوط";
+        input.value = "";
+        input.focus();
+      }
+    });
+
+    function closePreview() {
+      document.getElementById("previewModal").classList.remove("open");
+      document.getElementById("previewInput").value = "";
+      document.getElementById("previewError").textContent = "";
+    }
+
+    document.getElementById("passwordForm").addEventListener("submit", event => {
+      event.preventDefault();
+      const input = document.getElementById("passwordInput");
+      if (input.value.trim().toLowerCase() === PASSWORD.toLowerCase()) {
+        document.getElementById("passwordError").textContent = "";
+        input.blur();
+        showScreen("doorScreen");
+      } else {
+        const card = document.querySelector(".password-card");
+        document.getElementById("passwordError").textContent = "جربي تاني 🤍";
+        card.classList.remove("shake");
+        void card.offsetWidth;
+        card.classList.add("shake");
+        input.value = "";
+        input.focus();
+      }
+    });
+
+    const doorScene = document.getElementById("doorScene");
+    doorScene.addEventListener("click", openDoor);
+    doorScene.addEventListener("keydown", event => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        openDoor();
+      }
+    });
+
+    function openDoor() {
+      if (doorOpened) return;
+      doorOpened = true;
+      doorScene.classList.add("open");
+      document.getElementById("doorCaption").textContent = "سنة جديدة مليانة فرح ليكي ✨";
+      audioToggle.classList.add("visible");
+      startAudio();
+      startFireworks();
+      window.setTimeout(() => { fireworksCanvas.style.opacity = "0"; }, 2500);
+      window.setTimeout(() => {
+        showScreen("messageScreen");
+        typeMessage();
+      }, 3400);
+    }
+
+    async function startAudio() {
+      try {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (AudioContextClass) {
+          audioContext = audioContext || new AudioContextClass();
+          await audioContext.resume();
+          if (!masterGain) {
+            masterGain = audioContext.createGain();
+            masterGain.gain.value = muted ? 0 : .62;
+            masterGain.connect(audioContext.destination);
+          }
+          playDoorSound();
+          window.setTimeout(playWhoosh, 260);
+          window.setTimeout(playWhistle, 500);
+        }
+        song.volume = muted ? 0 : .68;
+        await song.play();
+      } catch (error) {
+        console.warn("تعذر تشغيل الصوت. تأكدي من وجود song.mp3 وإمكانية تشغيل الصوت في المتصفح.", error);
+      }
+    }
+
+    function tone(frequency, duration, type, volume, endFrequency) {
+      if (!audioContext || !masterGain || muted) return;
+      const oscillator = audioContext.createOscillator();
+      const gain = audioContext.createGain();
+      const now = audioContext.currentTime;
+      oscillator.type = type;
+      oscillator.frequency.setValueAtTime(frequency, now);
+      if (endFrequency) oscillator.frequency.exponentialRampToValueAtTime(endFrequency, now + duration);
+      gain.gain.setValueAtTime(.0001, now);
+      gain.gain.exponentialRampToValueAtTime(volume, now + .025);
+      gain.gain.exponentialRampToValueAtTime(.0001, now + duration);
+      oscillator.connect(gain);
+      gain.connect(masterGain);
+      oscillator.start(now);
+      oscillator.stop(now + duration + .03);
+    }
+
+    function noise(duration, volume, highPass) {
+      if (!audioContext || !masterGain || muted) return;
+      const length = Math.floor(audioContext.sampleRate * duration);
+      const buffer = audioContext.createBuffer(1, length, audioContext.sampleRate);
+      const data = buffer.getChannelData(0);
+      for (let i = 0; i < length; i++) data[i] = (Math.random() * 2 - 1) * (1 - i / length);
+      const source = audioContext.createBufferSource();
+      const filter = audioContext.createBiquadFilter();
+      const gain = audioContext.createGain();
+      source.buffer = buffer;
+      filter.type = "highpass";
+      filter.frequency.value = highPass;
+      gain.gain.setValueAtTime(volume, audioContext.currentTime);
+      gain.gain.exponentialRampToValueAtTime(.001, audioContext.currentTime + duration);
+      source.connect(filter);
+      filter.connect(gain);
+      gain.connect(masterGain);
+      source.start();
+    }
+
+    function playDoorSound() {
+      tone(180, .45, "sawtooth", .055, 92);
+      noise(.42, .045, 280);
+    }
+
+    function playWhoosh() {
+      noise(.72, .09, 480);
+      tone(310, .65, "sine", .035, 780);
+    }
+
+    function playWhistle() {
+      tone(520, .72, "sine", .055, 1450);
+      window.setTimeout(() => {
+        tone(760, .8, "triangle", .06, 115);
+        noise(.55, .12, 90);
+      }, 550);
+    }
+
+    audioToggle.addEventListener("click", () => {
+      muted = !muted;
+      audioToggle.textContent = muted ? "♪̸" : "♫";
+      audioToggle.setAttribute("aria-label", muted ? "تشغيل الصوت" : "كتم الصوت");
+      audioToggle.title = muted ? "تشغيل الصوت" : "كتم الصوت";
+      song.volume = muted ? 0 : .68;
+      if (masterGain && audioContext) {
+        masterGain.gain.setTargetAtTime(muted ? 0 : .62, audioContext.currentTime, .04);
+      }
+    });
+
+    function typeMessage() {
+      const output = document.getElementById("messageText");
+      const chars = Array.from(MESSAGE);
+      let index = 0;
+      const typeNext = () => {
+        if (index >= chars.length) {
+          output.classList.add("done");
+          window.setTimeout(() => {
+            updateElapsed();
+            showScreen("finalScreen");
+          }, 3600);
+          return;
+        }
+        output.textContent += chars[index++];
+        const last = chars[index - 1];
+        const delay = last === "\n" ? 190 : "،.!؟".includes(last) ? 230 : 42;
+        window.setTimeout(typeNext, delay);
+      };
+      typeNext();
+    }
+
+    function resizeCanvases() {
+      deviceScale = Math.min(window.devicePixelRatio || 1, 1.5);
+      for (const canvas of [skyCanvas, fireworksCanvas]) {
+        canvas.width = Math.round(window.innerWidth * deviceScale);
+        canvas.height = Math.round(window.innerHeight * deviceScale);
+        canvas.style.width = `${window.innerWidth}px`;
+        canvas.style.height = `${window.innerHeight}px`;
+      }
+      skyContext.setTransform(deviceScale, 0, 0, deviceScale, 0, 0);
+      fireworksContext.setTransform(deviceScale, 0, 0, deviceScale, 0, 0);
+      createSky();
+      if (fireworksStarted) createTextTargets();
+    }
+
+    function createSky() {
+      const width = window.innerWidth;
+      const height = window.innerHeight;
+      const count = Math.min(90, Math.max(38, Math.floor(width * height / 8500)));
+      stars = Array.from({ length: count }, () => ({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        radius: Math.random() * 1.15 + .25,
+        alpha: Math.random() * .5 + .18,
+        phase: Math.random() * Math.PI * 2,
+        speed: Math.random() * .0015 + .00035
+      }));
+      goldDust = Array.from({ length: Math.min(25, Math.max(10, Math.floor(width / 18))) }, () => ({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        radius: Math.random() * 1.4 + .5,
+        drift: Math.random() * .22 + .06,
+        phase: Math.random() * Math.PI * 2
+      }));
+    }
+
+    function drawSky(time) {
+      const width = window.innerWidth;
+      const height = window.innerHeight;
+      skyContext.clearRect(0, 0, width, height);
+      for (const star of stars) {
+        const shimmer = .48 + Math.sin(time * star.speed + star.phase) * .32;
+        skyContext.beginPath();
+        skyContext.arc(star.x, star.y, star.radius, 0, Math.PI * 2);
+        skyContext.fillStyle = `rgba(255, 244, 220, ${star.alpha * shimmer})`;
+        skyContext.fill();
+      }
+      for (const dust of goldDust) {
+        dust.y -= dust.drift;
+        if (dust.y < -4) {
+          dust.y = height + 4;
+          dust.x = Math.random() * width;
+        }
+        const shimmer = .45 + Math.sin(time * .001 + dust.phase) * .3;
+        skyContext.beginPath();
+        skyContext.arc(dust.x, dust.y, dust.radius, 0, Math.PI * 2);
+        skyContext.fillStyle = `rgba(246, 216, 154, ${shimmer})`;
+        skyContext.fill();
+      }
+    }
+
+    function animateSky(time) {
+      drawSky(time);
+      requestAnimationFrame(animateSky);
+    }
+
+    function createTextTargets() {
+      const width = window.innerWidth;
+      const height = window.innerHeight;
+      const textCanvas = document.createElement("canvas");
+      textCanvas.width = Math.round(width * deviceScale);
+      textCanvas.height = Math.round(height * deviceScale);
+      const context = textCanvas.getContext("2d", { willReadFrequently: true });
+      context.scale(deviceScale, deviceScale);
+      const mobile = width < 560;
+      const fontSize = Math.min(mobile ? width * .115 : width * .068, 59);
+      context.fillStyle = "#fff";
+      context.textAlign = "center";
+      context.textBaseline = "middle";
+      context.font = `700 ${fontSize}px "Tajawal", sans-serif`;
+      if (mobile) {
+        context.fillText("Happy New Year", width / 2, height * .44);
+        context.fillText("Eiso", width / 2, height * .44 + fontSize * 1.2);
+      } else {
+        context.fillText("Happy New Year Eiso", width / 2, height * .46);
+      }
+      const pixels = context.getImageData(0, 0, textCanvas.width, textCanvas.height).data;
+      const step = Math.max(4, Math.floor(5 * deviceScale));
+      const points = [];
+      for (let y = 0; y < textCanvas.height; y += step) {
+        for (let x = 0; x < textCanvas.width; x += step) {
+          if (pixels[(y * textCanvas.width + x) * 4 + 3] > 128) points.push({ x: x / deviceScale, y: y / deviceScale });
+        }
+      }
+      const maxPoints = Math.min(points.length, width < 560 ? 640 : 950);
+      targets = [];
+      for (let i = 0; i < maxPoints; i++) {
+        const point = points[Math.floor(i * points.length / maxPoints)];
+        targets.push(point);
+      }
+      particles = targets.map(target => ({
+        x: Math.random() * width,
+        y: height + Math.random() * height * .5,
+        targetX: target.x,
+        targetY: target.y,
+        vx: 0,
+        vy: 0,
+        hue: 35 + Math.random() * 28,
+        size: Math.random() * 1.35 + .7,
+        alpha: 0,
+        formed: false
+      }));
+    }
+
+    function launchBurst(x, y) {
+      const hue = 28 + Math.random() * 48;
+      const count = 34 + Math.floor(Math.random() * 18);
+      for (let i = 0; i < count; i++) {
+        const angle = Math.random() * Math.PI * 2;
+        const speed = Math.random() * 3.4 + .7;
+        bursts.push({
+          x, y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          life: 1,
+          decay: Math.random() * .018 + .008,
+          hue: hue + Math.random() * 20,
+          size: Math.random() * 2 + .6
+        });
+      }
+    }
+
+    function startFireworks() {
+      if (fireworksStarted) return;
+      fireworksStarted = true;
+      resizeCanvases();
+      createTextTargets();
+      const width = window.innerWidth;
+      const height = window.innerHeight;
+      launchBurst(width * .2, height * .26);
+      launchBurst(width * .78, height * .3);
+      window.setTimeout(() => launchBurst(width * .5, height * .22), 450);
+      window.setTimeout(() => launchBurst(width * .32, height * .24), 1000);
+      window.setTimeout(() => launchBurst(width * .7, height * .25), 1450);
+      animationFrame = requestAnimationFrame(animateFireworks);
+    }
+
+    function animateFireworks(time) {
+      if (currentScreen !== "doorScreen") {
+        fireworksContext.clearRect(0, 0, window.innerWidth, window.innerHeight);
+        return;
+      }
+      const width = window.innerWidth;
+      const height = window.innerHeight;
+      fireworksContext.clearRect(0, 0, width, height);
+      fireworksContext.globalCompositeOperation = "lighter";
+      if (Math.random() < .018) launchBurst(width * (.18 + Math.random() * .64), height * (.18 + Math.random() * .25));
+      bursts = bursts.filter(particle => particle.life > 0);
+      for (const particle of bursts) {
+        particle.x += particle.vx;
+        particle.y += particle.vy;
+        particle.vy += .025;
+        particle.vx *= .99;
+        particle.life -= particle.decay;
+        fireworksContext.beginPath();
+        fireworksContext.arc(particle.x, particle.y, particle.size, 0, Math.PI * 2);
+        fireworksContext.fillStyle = `hsla(${particle.hue}, 95%, 72%, ${Math.max(0, particle.life)})`;
+        fireworksContext.fill();
+      }
+      for (const particle of particles) {
+        if (!particle.formed) {
+          const dx = particle.targetX - particle.x;
+          const dy = particle.targetY - particle.y;
+          particle.vx = (particle.vx + dx * .012) * .91;
+          particle.vy = (particle.vy + dy * .012) * .91;
+          particle.x += particle.vx;
+          particle.y += particle.vy;
+          particle.alpha = Math.min(1, particle.alpha + .025);
+          if (Math.abs(dx) + Math.abs(dy) < 3.5) particle.formed = true;
+        } else {
+          particle.x = particle.targetX + Math.sin(time * .0015 + particle.targetY) * .65;
+          particle.y = particle.targetY + Math.cos(time * .0012 + particle.targetX) * .65;
+        }
+        fireworksContext.beginPath();
+        fireworksContext.arc(particle.x, particle.y, particle.size, 0, Math.PI * 2);
+        fireworksContext.fillStyle = `hsla(${particle.hue}, 95%, 76%, ${particle.alpha})`;
+        fireworksContext.fill();
+      }
+      fireworksContext.globalCompositeOperation = "source-over";
+      animationFrame = requestAnimationFrame(animateFireworks);
+    }
+
+    window.addEventListener("resize", resizeCanvases, { passive: true });
+    resizeCanvases();
+    requestAnimationFrame(animateSky);
+    updateCountdown();
+    updateElapsed();
+    window.setInterval(updateCountdown, 1000);
+    window.setInterval(() => {
+      if (currentScreen === "finalScreen") updateElapsed();
+    }, 1000);
+    window.setInterval(() => {
+      if (fireworksStarted && currentScreen === "doorScreen") {
+        launchBurst(window.innerWidth * (.2 + Math.random() * .6), window.innerHeight * (.18 + Math.random() * .3));
+      }
+    }, 1500);
+  </script>
+</body>
+</html>
